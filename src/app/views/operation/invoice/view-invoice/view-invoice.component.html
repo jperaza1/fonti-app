@@ -112,6 +112,7 @@
           [rowAlternationEnabled]="true"
           [showBorders]="true"
           [columnAutoWidth]="true">
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxo-export [enabled]="true" fileName="Pagos" [allowExportSelectedData]="false"></dxo-export>
           <div *dxTemplate="let data of 'dateTemplate'">
             {{ data.value | date: DisplayFormatDate }}

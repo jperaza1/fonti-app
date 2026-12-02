@@ -116,6 +116,7 @@
 
               <dx-data-grid #RoleGrid id="RoleGrid" [dataSource]="Roles" keyExpr="id" [hoverStateEnabled]="true"
                 [showBorders]="true" [(selectedRowKeys)]="SelectedRowKeys">
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
 
                 <dxo-paging [pageSize]="10"></dxo-paging>
                 <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 15, 50, 100]"></dxo-pager>
@@ -140,6 +141,7 @@
 
               <dx-data-grid #AlertGrid id="AlertGrid" [dataSource]="Alerts" keyExpr="value" [hoverStateEnabled]="true"
                 [showBorders]="true" [(selectedRowKeys)]="SelectedAlertKeys">
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
 
                 <dxo-paging [pageSize]="10"></dxo-paging>
                 <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 15, 50, 100, 300]"></dxo-pager>

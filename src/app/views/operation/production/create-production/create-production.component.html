@@ -27,6 +27,7 @@
     <div *ngIf="existingLines.length">
       <label>Líneas del turno</label>
       <dx-data-grid class="m-b-15" [dataSource]="existingLines" [showBorders]="true" [columnAutoWidth]="true" [rowAlternationEnabled]="true">
+        <dxo-header-filter [visible]="true"></dxo-header-filter>
         <dxi-column dataField="product" caption="Producto"></dxi-column>
         <dxi-column dataField="quantity" caption="Cantidad" format="#,##0.######"></dxi-column>
         <dxi-column dataField="losses" caption="Pérdidas"></dxi-column>

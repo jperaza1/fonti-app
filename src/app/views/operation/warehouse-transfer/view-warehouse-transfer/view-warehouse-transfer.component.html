@@ -39,6 +39,7 @@
   </div>
 
   <dx-data-grid [dataSource]="model.details" [showBorders]="true" [columnAutoWidth]="true">
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
     <dxi-column dataField="product" caption="Producto"></dxi-column>
     <dxi-column dataField="quantity" caption="Cantidad" format="#,##0.######"></dxi-column>
   </dx-data-grid>

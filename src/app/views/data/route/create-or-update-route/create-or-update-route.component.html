@@ -102,6 +102,7 @@
 
       <div class="route-form__grid-wrapper">
         <dx-data-grid [dataSource]="Model.productRoutePrices" [showBorders]="true" [columnAutoWidth]="true">
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxi-column dataField="productName" caption="Producto"></dxi-column>
           <dxi-column dataField="price" caption="Precio" cellTemplate="amountTemplate"></dxi-column>
           <dxi-column dataField="showCreditPrice" caption="Al crédito" [visible]="Model.givesCredit" cellTemplate="creditTemplate"></dxi-column>

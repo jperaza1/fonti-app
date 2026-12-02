@@ -66,6 +66,7 @@
 
       <div class="route-form__grid-wrapper">
         <dx-data-grid [dataSource]="Model.saleDetails" [showBorders]="true" [columnAutoWidth]="true" #dataGrid>
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxi-column dataField="product" caption="Producto"></dxi-column>
           <dxi-column dataField="price" caption="Precio" cellTemplate="priceTemplate"></dxi-column>
           <dxi-column dataField="quantity" caption="Cantidad" cellTemplate="quantityTemplate"></dxi-column>
@@ -105,6 +106,7 @@
       <p class="route-form__hint" *ngIf="!Model.hasDispatchControl">No hay control de salida para esta ruta en la fecha de la venta.</p>
       <div class="route-form__grid-wrapper" *ngIf="Model.hasDispatchControl">
         <dx-data-grid [dataSource]="Model.dispatchSummary" [showBorders]="true" [columnAutoWidth]="true">
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxi-column dataField="product" caption="Producto"></dxi-column>
           <dxi-column dataField="quantity" caption="Vendidos" [format]="NumberDxNumber"></dxi-column>
           <dxo-summary>

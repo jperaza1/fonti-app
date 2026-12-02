@@ -4,6 +4,7 @@
         <div class="row row-space-10">
             <dx-data-grid id="documentationGrid" [dataSource]="DataSource" [showRowLines]="true"
                 [rowAlternationEnabled]="true">
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
 
                 <dxi-column dataField="name" caption="Name" cellTemplate="nameTemplate">
                 </dxi-column>

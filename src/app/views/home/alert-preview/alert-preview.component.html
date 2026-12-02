@@ -10,6 +10,7 @@
     <dx-data-grid *ngIf="UsertAlertPreview" #dynamicGrid [wordWrapEnabled]="true"
         [dataSource]="UsertAlertPreview.dataList" [columns]="UsertAlertPreview.columns" [(summary)]="summary"
         [remoteOperations]="false" [allowColumnReordering]="true" [rowAlternationEnabled]="true" [showBorders]="true">
+        <dxo-header-filter [visible]="true"></dxo-header-filter>
 
         <dxo-paging [pageSize]="10"></dxo-paging>
         <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 25, 50, 100, 300]"></dxo-pager>

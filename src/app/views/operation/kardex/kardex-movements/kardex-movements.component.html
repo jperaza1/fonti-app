@@ -1,6 +1,7 @@
 <app-modal-with-option-buttons #entityComponent [title]="title" [optionButtons]="OptionButtons"
   (onOptionButton)="optionButtonClicked($event)" (onClose)="close()" [size]="'xxxl'">
   <dx-data-grid [dataSource]="movements" [showBorders]="true" [columnAutoWidth]="true" [rowAlternationEnabled]="true">
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
     <dxo-paging [pageSize]="10"></dxo-paging>
     <dxi-column dataField="movementDate" caption="Fecha" dataType="date" [format]="DisplayFormatDate"></dxi-column>
     <dxi-column dataField="movementTypeName" caption="Movimiento"></dxi-column>

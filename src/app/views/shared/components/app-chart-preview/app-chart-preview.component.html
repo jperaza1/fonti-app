@@ -5,6 +5,7 @@
             <div class="form-group">
                 <div class="table-responsive">
                     <dx-data-grid #infoGrid [columns]="columns" [dataSource]="DataSource" [columnAutoWidth]="true" [showBorders]="true">
+                      <dxo-header-filter [visible]="true"></dxo-header-filter>
                       <dxo-paging [pageSize]="10"></dxo-paging>
                       <dxo-pager [showPageSizeSelector]="true"
                           [allowedPageSizes]="[10, 25, 50, 100, 300]"></dxo-pager>

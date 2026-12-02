@@ -42,6 +42,7 @@
       <dx-data-grid [wordWrapEnabled]="true" [dataSource]="DataSource" [columns]="columns" [showRowLines]="true"
         [rowAlternationEnabled]="true" [columnAutoWidth]="true" [showBorders]="true" [(summary)]="summaryCols"
         [selection]="{ mode: 'single' }" (onSelectionChanged)="onRowSelected($event)">
+        <dxo-header-filter [visible]="true"></dxo-header-filter>
         <dxo-paging [pageSize]="10"></dxo-paging>
         <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 25, 50, 100, 300]"></dxo-pager>
         <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>

@@ -302,6 +302,7 @@
                         <dx-data-grid #VacationGrid id="VacationGrid" [dataSource]="Model.vacationPeriod"
                           [hoverStateEnabled]="true" [showBorders]="true" [rowAlternationEnabled]="true"
                           [columnAutoWidth]="true">
+                          <dxo-header-filter [visible]="true"></dxo-header-filter>
                           <dxo-paging [pageSize]="10"></dxo-paging>
                           <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 15, 50, 100]"></dxo-pager>
                           <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
@@ -341,6 +342,7 @@
                         <dx-data-grid #VacationRequestedGrid id="VacationRequestedGrid" [dataSource]="Model.vacationRequested"
                           [hoverStateEnabled]="true" [showBorders]="true" [rowAlternationEnabled]="true"
                           [columnAutoWidth]="true">
+                          <dxo-header-filter [visible]="true"></dxo-header-filter>
                           <dxo-paging [pageSize]="10"></dxo-paging>
                           <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 15, 50, 100]"></dxo-pager>
                           <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>

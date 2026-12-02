@@ -19,6 +19,7 @@
     </section>
   </div>
   <dx-data-grid [dataSource]="products" [showBorders]="true" [columnAutoWidth]="true" [rowAlternationEnabled]="true">
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
     <dxo-paging [pageSize]="10"></dxo-paging>
     <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="[10, 25, 50, 100]"></dxo-pager>
     <dxo-search-panel [visible]="true"></dxo-search-panel>

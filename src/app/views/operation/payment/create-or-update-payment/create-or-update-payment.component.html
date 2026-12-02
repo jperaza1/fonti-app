@@ -49,6 +49,7 @@
                 [columnAutoWidth]="true"
                 style="min-width: 100% !important;"
               >
+                <dxo-header-filter [visible]="true"></dxo-header-filter>
                 <dxo-paging [pageSize]="10"></dxo-paging>
                 <dxo-pager
                   [showPageSizeSelector]="true"
@@ -180,6 +181,7 @@
                     [rowAlternationEnabled]="true"
                     [showBorders]="true"
                     [columnAutoWidth]="true">
+                    <dxo-header-filter [visible]="true"></dxo-header-filter>
                     <dxi-column dataField="vendorName" caption="Proveedor"></dxi-column>
                     <dxi-column dataField="invoiceNumber" caption="Número de factura" cellTemplate="invoiceNumberTemplate"></dxi-column>
                     <dxi-column dataField="invoiceDate" caption="Fecha de factura" cellTemplate="dateTemplate"></dxi-column>
@@ -283,6 +285,7 @@
           [columnAutoWidth]="true"
           style="min-width: 100% !important;"
         >
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxo-paging [pageSize]="10"></dxo-paging>
           <dxo-pager
             [showPageSizeSelector]="true"

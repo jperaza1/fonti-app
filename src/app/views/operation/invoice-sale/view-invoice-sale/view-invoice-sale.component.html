@@ -148,6 +148,7 @@
           [columnAutoWidth]="true"
           [pager]="false"
           #GridView>
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <div *dxTemplate="let data of 'dateTemplate'">
             {{ data.value | date: DisplayFormatDate }}
           </div>

@@ -70,6 +70,7 @@
         [columnAutoWidth]="true" 
         (onSelectionChanged)="onSelectionChanged($event)"
         #GridView>
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxo-selection
             selectAllMode="allPages"
             showCheckBoxesMode="onClick"

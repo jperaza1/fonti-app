@@ -50,6 +50,7 @@
           [columnAutoWidth]="true"
           [noDataText]="'No hay productos en esta solicitud'"
         >
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxo-paging [enabled]="false"></dxo-paging>
           <dxi-column dataField="product" caption="Producto"></dxi-column>
           <dxi-column dataField="oldCost" caption="Costo anterior" cellTemplate="oldCostTemplate"></dxi-column>

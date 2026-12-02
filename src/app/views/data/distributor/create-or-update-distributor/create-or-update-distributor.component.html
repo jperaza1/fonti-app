@@ -54,6 +54,7 @@
 
       <div class="route-form__grid-wrapper">
         <dx-data-grid [dataSource]="Model.productDistributorPrices" [showBorders]="true" [columnAutoWidth]="true">
+          <dxo-header-filter [visible]="true"></dxo-header-filter>
           <dxi-column dataField="productName" caption="Producto"></dxi-column>
           <dxi-column dataField="price" caption="Precio" cellTemplate="amountTemplate"></dxi-column>
           <dxi-column dataField="action" caption="Acciones" cellTemplate="actionTemplate"></dxi-column>
