@@ -100,11 +100,13 @@ export class ListInvoiceComponent extends AppComponentBase implements OnInit {
   }
 
   async deleteInvoice(data: PurchaseOrderInvoiceDto) {
-    let confirmResult = await this.confirm('¿Estás seguro de querer eliminar esta factura?', 'Eliminar Factura');
+    let confirmResult = await this.confirm('Se eliminará la factura y el gasto asociado. No se elimina si ya está pagada o parcialmente pagada.', 'Eliminar Factura');
     if (confirmResult.value) {
       let disableResponse = await this._invoiceService.delete(data.id);
       if (disableResponse.success) {
         await this.search();
+      } else {
+        this.error(disableResponse.title, disableResponse.messageResponse);
       }
     }
   }

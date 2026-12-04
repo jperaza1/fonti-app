@@ -35,11 +35,11 @@
       </div>
     </div>
 
-    <div class="product-form__section product-form__section--animate" *ngIf="Model.productType == rawMaterialType">
+    <div class="product-form__section product-form__section--animate" *ngIf="keepsVendors()">
       <div class="product-form__legend">
-        <i class="fas fa-balance-scale"></i> Materia prima
+        <i class="fas fa-balance-scale"></i> Unidad y proveedores
       </div>
-      <p class="product-form__hint">La unidad es la del inventario. El costo se registra por proveedor y solo aplica a materia prima.</p>
+      <p class="product-form__hint">La unidad es la del inventario. El costo se registra por proveedor y aplica a materia prima y compra.</p>
       <div class="row row-space-10">
         <section class="col-md-6 col-xs-12">
           <div class="form-group">

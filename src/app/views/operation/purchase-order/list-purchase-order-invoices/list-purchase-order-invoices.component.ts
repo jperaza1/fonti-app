@@ -82,11 +82,13 @@ export class ListPurchaseOrderInvoicesComponent extends AppComponentBase impleme
   }
 
   async deleteInvoice(data: PurchaseOrderInvoiceDto) {
-    let confirmResult = await this.confirm();
+    let confirmResult = await this.confirm('Se eliminará la factura y el gasto asociado. No se elimina si ya está pagada o parcialmente pagada.', 'Eliminar Factura');
     if (confirmResult.value) {
       let disableResponse = await this._invoiceService.delete(data.id);
       if (disableResponse.success) {
         await this.getAll();
+      } else {
+        this.error(disableResponse.title, disableResponse.messageResponse);
       }
     }
   }

@@ -38,4 +38,10 @@ export class ExpenseService {
       )
       .toPromise();
   }
+
+  delete(id: number): Promise<RequestResult> {
+    return this.http
+      .delete<RequestResult>(`${this._config.config.data}Expense/Delete?id=${id}`)
+      .toPromise();
+  }
 }

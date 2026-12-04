@@ -84,6 +84,12 @@
   font-size: 0.8125rem;
 }
 
+.expense-list__btn--danger {
+  color: #fff;
+  background: #dc3545;
+  margin-left: 0.35rem;
+}
+
 .expense-list__grid-wrap {
   border-radius: 12px;
   overflow: hidden;

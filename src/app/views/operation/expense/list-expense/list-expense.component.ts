@@ -135,4 +135,22 @@ export class ListExpenseComponent extends AppComponentBase implements OnInit {
   edit(data: ExpenseDto) {
     this.createOrUpdate.showUpdate(data);
   }
+
+  async deleteExpense(data: ExpenseDto) {
+    const confirmResult = await this.confirm(
+      'Si el gasto tiene factura, también se elimina. No se elimina si la factura ya está pagada o parcialmente pagada.',
+      'Eliminar gasto'
+    );
+    if (!confirmResult.value) {
+      return;
+    }
+
+    const result = await this._expenseService.delete(data.id);
+    if (result.success) {
+      await this.search();
+      return;
+    }
+
+    this.error(result.title, result.messageResponse);
+  }
 }

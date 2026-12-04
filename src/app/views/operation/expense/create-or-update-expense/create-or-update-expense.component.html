@@ -72,7 +72,7 @@
             <label style="width: 100%;">
               Proveedor
               <i class="text-danger">*</i>
-              <a class="pull-right" type="button" (click)="showNewVendorModal()">
+              <a class="pull-right" type="button" (click)="showNewVendorModal()" [appCanAccess]="['DATA.VENDORS.CREATE']">
               <u>Nuevo proveedor</u> </a>
             </label>
             <dx-select-box
@@ -186,6 +186,20 @@
               [disabled]="Model.id > 0"
             ></dx-select-box>
             <app-validator-message [error]="errors" field="paymentType"></app-validator-message>
+          </div>
+        </section>
+        <section class="col-md-4 col-xs-12" *ngIf="Model.expenseInvoice.paymentType === 1">
+          <div class="form-group">
+            <label class="expense-form__label">Método de pago<i class="text-danger">*</i></label>
+            <dx-select-box
+              [(value)]="Model.expenseInvoice.paymentMethod"
+              [dataSource]="DxDataSourcePaymentMethod"
+              displayExpr="text"
+              valueExpr="value"
+              [searchEnabled]="true"
+              placeholder="Seleccione método de pago..."
+            ></dx-select-box>
+            <app-validator-message [error]="errors" field="paymentMethod"></app-validator-message>
           </div>
         </section>
         <section class="col-md-4 col-xs-12">

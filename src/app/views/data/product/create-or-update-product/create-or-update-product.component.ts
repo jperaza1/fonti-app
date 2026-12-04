@@ -27,6 +27,7 @@ export class CreateOrUpdateProductComponent extends AppComponentBase implements 
   vendors: VendorDto[] = [];
   productVendor: ProductVendorDto = new ProductVendorDto();
   readonly rawMaterialType = 3;
+  readonly purchaseType = 2;
 
   @ViewChild("entityComponent") entityComponent: ModalWithOptionButtonsComponent;
   @Output() modalSave = new EventEmitter<any>();
@@ -116,7 +117,7 @@ export class CreateOrUpdateProductComponent extends AppComponentBase implements 
   }
 
   async save() {
-    if (this.Model.productType !== this.rawMaterialType) {
+    if (!this.keepsVendors()) {
       this.Model.productVendors = [];
       this.Model.cost = null;
       this.Model.unitOfMeasureId = null;
@@ -139,6 +140,10 @@ export class CreateOrUpdateProductComponent extends AppComponentBase implements 
 
   close() {
     this.entityComponent.close();
+  }
+
+  keepsVendors() {
+    return this.Model.productType === this.rawMaterialType || this.Model.productType === this.purchaseType;
   }
 
   addProductVendor() {

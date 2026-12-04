@@ -6,6 +6,7 @@ export class ExpenseInvoiceDto {
   invoiceNumber: string;
   invoiceDate: Date;
   paymentType: number;
+  paymentMethod: number;
   isRefund: boolean;
   taxableAmount: number;
   exemptAmount: number;
@@ -18,6 +19,7 @@ export class ExpenseInvoiceDto {
     this.invoiceId = 0;
     this.invoiceNumber = '';
     this.paymentType = 2;
+    this.paymentMethod = 0;
     this.isRefund = false;
     this.taxableAmount = 0;
     this.exemptAmount = 0;

@@ -102,6 +102,15 @@
           >
             <i class="fa fa-edit"></i>
           </button>
+          <button
+            type="button"
+            class="expense-list__btn expense-list__btn--danger expense-list__btn--sm"
+            (click)="deleteExpense(data.data)"
+            title="Eliminar"
+            [appCanAccess]="['OPERATION.EXPENSE.DELETE']"
+          >
+            <i class="fa fa-trash"></i>
+          </button>
         </div>
         <div *dxTemplate="let data of 'dateTemplate'">
           {{ data.value | date: DisplayFormatDate }}

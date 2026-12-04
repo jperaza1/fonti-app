@@ -42,6 +42,7 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
   DxDataSourceVendor: any = {};
   DxDataSourceRoute: any = {};
   DxDataSourcePaymentType: any = {};
+  DxDataSourcePaymentMethod: any = {};
 
   @ViewChild('entityComponent') entityComponent: ModalWithOptionButtonsComponent;
   @Output() modalSave = new EventEmitter<any>();
@@ -187,11 +188,17 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
     await this.loadVendors();
     await this.loadRoutes();
     await this.loadPaymentTypes();
+    await this.loadPaymentMethods();
   }
 
   async loadPaymentTypes() {
     const response = await this._enumDefinitionsService.getPaymentType();
     this.DxDataSourcePaymentType = this.getDataSourceDx(response);
+  }
+
+  async loadPaymentMethods() {
+    const response = await this._enumDefinitionsService.getPaymentMethod();
+    this.DxDataSourcePaymentMethod = this.getDataSourceDx(response);
   }
 
   async loadRoutes() {
@@ -389,6 +396,10 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
         this.error('Validación', 'El tipo de pago es requerido');
         return;
       }
+      if (inv.paymentType === 1 && this.isEmptyOrNullNumber(inv.paymentMethod)) {
+        this.error('Validación', 'El método de pago es requerido');
+        return;
+      }
       if (this.isEmptyOrNullNumber(inv.total)) {
         this.error('Validación', 'El total de la factura debe ser mayor a cero');
         return;
@@ -465,6 +476,9 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
       const prefix = 'ExpenseInvoice.';
       e.paymentType = inv.paymentType;
       this.appendFormField(fd, 'PaymentType', inv.paymentType);
+      if (inv.paymentType === 1) {
+        this.appendFormField(fd, 'PaymentMethod', inv.paymentMethod);
+      }
       this.appendFormDate(fd, `${prefix}InvoiceDate`, inv.invoiceDate);
       this.appendFormField(fd, `${prefix}InvoiceNumber`, inv.invoiceNumber);
       this.appendFormField(fd, `${prefix}PaymentType`, inv.paymentType);
