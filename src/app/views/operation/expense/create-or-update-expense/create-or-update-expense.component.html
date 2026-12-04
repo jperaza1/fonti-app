@@ -190,7 +190,7 @@
         </section>
         <section class="col-md-4 col-xs-12" *ngIf="Model.expenseInvoice.paymentType === 1">
           <div class="form-group">
-            <label class="expense-form__label">Método de pago<i class="text-danger">*</i></label>
+            <label class="expense-form__label">Método de pago</label>
             <dx-select-box
               [(value)]="Model.expenseInvoice.paymentMethod"
               [dataSource]="DxDataSourcePaymentMethod"

@@ -397,8 +397,7 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
         return;
       }
       if (inv.paymentType === 1 && this.isEmptyOrNullNumber(inv.paymentMethod)) {
-        this.error('Validación', 'El método de pago es requerido');
-        return;
+        inv.paymentMethod = 2;
       }
       if (this.isEmptyOrNullNumber(inv.total)) {
         this.error('Validación', 'El total de la factura debe ser mayor a cero');
@@ -477,7 +476,8 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
       e.paymentType = inv.paymentType;
       this.appendFormField(fd, 'PaymentType', inv.paymentType);
       if (inv.paymentType === 1) {
-        this.appendFormField(fd, 'PaymentMethod', inv.paymentMethod);
+        const paymentMethod = this.isEmptyOrNullNumber(inv.paymentMethod) ? 2 : inv.paymentMethod;
+        this.appendFormField(fd, 'PaymentMethod', paymentMethod);
       }
       this.appendFormDate(fd, `${prefix}InvoiceDate`, inv.invoiceDate);
       this.appendFormField(fd, `${prefix}InvoiceNumber`, inv.invoiceNumber);

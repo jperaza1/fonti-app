@@ -19,7 +19,7 @@ export class ExpenseInvoiceDto {
     this.invoiceId = 0;
     this.invoiceNumber = '';
     this.paymentType = 2;
-    this.paymentMethod = 0;
+    this.paymentMethod = 2;
     this.isRefund = false;
     this.taxableAmount = 0;
     this.exemptAmount = 0;
