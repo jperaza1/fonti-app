@@ -9,6 +9,8 @@ import { UserTypeEnum } from '../../../../../_enums/user-type.enum';
 import { User } from '../../../../../_models/user';
 import { FilterPurchaseOrderDto } from '../dtos/filter-purchase-order.dto';
 import { VendorService } from '../../../data/vendor/vendor.service';
+import { RouteService } from '../../../data/route/route.service';
+import { RouteDto } from '../../../data/route/dtos/route-dto';
 @Component({
   selector: 'app-list-purchase-order',
   templateUrl: './list-purchase-order.component.html',
@@ -20,6 +22,7 @@ export class ListPurchaseOrderComponent extends AppComponentBase implements OnIn
   columns: any[] = [];
   DxDatasourcePurchaseOrderStatus: any = {};
   DxDatasourceVendor: any = {};
+  DxDataSourceRoute: any = {};
   currentUser: User;
   filterPurchaseOrderDto: FilterPurchaseOrderDto = new FilterPurchaseOrderDto();
   constructor(
@@ -27,7 +30,8 @@ export class ListPurchaseOrderComponent extends AppComponentBase implements OnIn
     private _purchaseOrderService: PurchaseOrderService,
     private _enumDefinitionsService: EnumDefinitionsService,
     private _authenticationService: AuthenticationService,
-    private _vendorService: VendorService
+    private _vendorService: VendorService,
+    private _routeService: RouteService
   ) { 
     super();
     this.currentUser = this._authenticationService.currentUserValue;
@@ -59,6 +63,10 @@ export class ListPurchaseOrderComponent extends AppComponentBase implements OnIn
         caption: 'Proveedor'
       },
       {
+        dataField: 'route',
+        caption: 'Ruta'
+      },
+      {
         dataField: 'typeInoice',
         caption: 'Tipo de Factura'
       },
@@ -86,6 +94,7 @@ export class ListPurchaseOrderComponent extends AppComponentBase implements OnIn
   async ngOnInit() {
     this.initializeColumns();
     await this.getVendor();
+    await this.getRoutes();
     await this.getPurchaseOrderStatus();
     this.getAll();
   }
@@ -129,6 +138,12 @@ export class ListPurchaseOrderComponent extends AppComponentBase implements OnIn
       name: 'Todos'
     } as any);
     this.DxDatasourceVendor = this.getDataSourceDx(result);
+  }
+
+  async getRoutes() {
+    let routes = await this._routeService.getActives();
+    routes.unshift({ id: 0, name: 'Todas' } as RouteDto);
+    this.DxDataSourceRoute = this.getDataSourceDx(routes);
   }
 
 

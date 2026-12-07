@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { AppComponentBase } from '../../../../AppComponentBase';
 import { PurchaseOrderService } from '../purchase-order.service';
 import { VendorService } from '../../../data/vendor/vendor.service';
+import { RouteService } from '../../../data/route/route.service';
 import { ProductService } from '../../../data/product/product.service';
 import { PurchaseOrderDetailDto, PurchaseOrderDto } from '../dtos/purchase-order.dto';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -30,6 +31,7 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
   title: string = 'Nueva Orden de Compra';
 
   DxDataSourceVendor: any = {};
+  DxDataSourceRoute: any = {};
   DxDataSourceProduct: any = {};
   DxDataSourceDetailStatus: any = {};
   routeSub: Subscription;
@@ -40,6 +42,7 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
   constructor(
     private _purchaseOrderService: PurchaseOrderService,
     private _vendorService: VendorService,
+    private _routeService: RouteService,
     private _productService: ProductService,
     private _route: ActivatedRoute,
     private _router: Router,
@@ -92,6 +95,11 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
     this.DxDataSourceVendor = this.getDataSourceDx(result);
   }
 
+  async loadRoutes() {
+    let result = await this._routeService.getActives();
+    this.DxDataSourceRoute = this.getDataSourceDx(result);
+  }
+
   async loadDetailStatus() {
     let result = await this._enumService.getDetailStatus();
     this.DxDataSourceDetailStatus = this.getDataSourceDx(result);
@@ -100,6 +108,7 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
   async initializeView() {
     this.errors = {};
     await this.loadVendors();
+    await this.loadRoutes();
     await this.loadDetailStatus();
     await this.loadInvoiceType();
   }
@@ -200,6 +209,11 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
         return;
       }
 
+      if(!this.Model.routeId) {
+        this.error('Error', 'La ruta es requerida');
+        return;
+      }
+
       if(this.id > 0) {
         this.Model.id = this.id;
         var result = await this._purchaseOrderService.update(this.Model, this.id);
@@ -230,6 +244,10 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
     if(question.value) {
       if(this.Model.details.some(x => x.quantity === 0)) {
         this.error('Error', 'La cantidad de los productos no puede ser 0');
+        return;
+      }
+      if(!this.Model.routeId) {
+        this.error('Error', 'La ruta es requerida');
         return;
       }
       if(this.id > 0) {

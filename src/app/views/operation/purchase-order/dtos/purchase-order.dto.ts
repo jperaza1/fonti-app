@@ -5,6 +5,8 @@ export class PurchaseOrderDto {
   reference: string;
   vendor: string;
   vendorId: number;
+  route: string;
+  routeId: number;
   total: number;
   quantity: number;
   date: Date;

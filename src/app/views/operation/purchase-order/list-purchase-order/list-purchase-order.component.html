@@ -8,6 +8,12 @@
     </section>
     <section class="col-md-3 col-xs-12">
       <div class="form-group">
+        <label for="name">Ruta</label>
+        <dx-select-box [(value)]="filterPurchaseOrderDto.routeId" [dataSource]="DxDataSourceRoute" displayExpr="name" valueExpr="id" [searchEnabled]="true"></dx-select-box>
+      </div>
+    </section>
+    <section class="col-md-3 col-xs-12">
+      <div class="form-group">
         <label for="name">Estado</label>
         <dx-select-box #orderStatus [(value)]="filterPurchaseOrderDto.orderStatus" [dataSource]="DxDatasourcePurchaseOrderStatus" displayExpr="text" valueExpr="value" [searchEnabled]="true" ></dx-select-box>
       </div>
