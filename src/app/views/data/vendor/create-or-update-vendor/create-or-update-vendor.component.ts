@@ -58,11 +58,11 @@ export class CreateOrUpdateVendorComponent extends AppComponentBase implements O
   }
 
   setButtonOptions(update?: boolean | null) {
-    let permission: string[] = [];
-    // if (update != null && update === true)
-    //   permission.push("TYPES.UPDATE");
-    // else
-    //   permission.push("TYPES.CREATE");
+    const permission: string[] = [];
+    if (update === true)
+      permission.push('DATA.VENDORS.UPDATE');
+    else
+      permission.push('DATA.VENDORS.CREATE');
     this.OptionButtons = [
       new OptionButton("close", "Close", "btn btn-danger pull-right", "fa fa-times"),
       new OptionButton("save", "Save", "btn btn-success pull-right", "fa fa-save", permission)
@@ -106,7 +106,13 @@ export class CreateOrUpdateVendorComponent extends AppComponentBase implements O
   }
 
   async save() {
-    if (this.isEmptyOrNullNumber(this.Model.id)) {
+    const creating = this.isEmptyOrNullNumber(this.Model.id);
+    const permission = creating ? 'DATA.VENDORS.CREATE' : 'DATA.VENDORS.UPDATE';
+    if (!this._authenticationService.IsInRole(permission)) {
+      return;
+    }
+
+    if (creating) {
       let createResponse = await this._vendorService.create(this.Model);
       this.validResponse(createResponse);
 

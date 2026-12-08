@@ -1,0 +1,12 @@
+---
+description: Al decir "actualiza los mds", documentar, commit y push en los dos repos, y publicar los dos
+alwaysApply: true
+---
+
+# Actualiza los mds
+
+Cuando el usuario diga «actualiza los mds», sigue `.cursor/agents/actualiza-mds.md` en ese turno, sin pedir confirmación.
+
+1. Actualiza `README.md`, `INIT.md` y `FRONTEND.md` en el backend, y `BACKEND.md` en `fonti-app`, con el comportamiento que el código ya tiene.
+2. Haz commit y push en los dos repos. Sin secretos, sin commit vacío y sin push forzado.
+3. Si los dos push salieron bien, publica el API (`cod.auth` y después `cod.data`, perfil `IISProfile`) y el front (`npm run deploy` en WSL). Si un push falla, no publiques.

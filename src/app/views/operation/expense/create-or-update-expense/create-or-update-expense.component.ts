@@ -25,6 +25,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ConfigService } from '../../../../../_services/ConfigService';
 import { EnumDefinitionsService } from '../../../../../_services/enum-definitions.service';
 import { RouteDto } from '../../../data/route/dtos/route-dto';
+import { AuthenticationService } from '../../../../../_services/authentication.service';
 
 
 @Component({
@@ -47,6 +48,8 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
   @ViewChild('entityComponent') entityComponent: ModalWithOptionButtonsComponent;
   @Output() modalSave = new EventEmitter<any>();
 
+  canCreateVendor = false;
+
   invoiceAttachmentFile: File | null = null;
   invoiceUploaderFiles: any[] = [];
 
@@ -68,10 +71,12 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
     private _routeService: RouteService,
     private _configService: ConfigService,
     private _sanitizer: DomSanitizer,
-    private _enumDefinitionsService: EnumDefinitionsService
+    private _enumDefinitionsService: EnumDefinitionsService,
+    private _authenticationService: AuthenticationService
   ) {
     super();
     this.Model = this.newModel();
+    this.canCreateVendor = this._authenticationService.IsInRole('DATA.VENDORS.CREATE');
   }
 
   ngOnInit(): void {}
@@ -512,6 +517,9 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
   @ViewChild('vendorModal') vendorModal: CreateOrUpdateVendorComponent;
 
   showNewVendorModal() {
+    if (!this.canCreateVendor || this.Model.id > 0) {
+      return;
+    }
     this.vendorModal.showAdd();
   }
 

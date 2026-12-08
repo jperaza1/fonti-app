@@ -72,7 +72,7 @@
             <label style="width: 100%;">
               Proveedor
               <i class="text-danger">*</i>
-              <a class="pull-right" type="button" (click)="showNewVendorModal()" [appCanAccess]="['DATA.VENDORS.CREATE']">
+              <a *ngIf="canCreateVendor && !(Model.id > 0)" class="pull-right" type="button" (click)="showNewVendorModal()" [appCanAccess]="['DATA.VENDORS.CREATE']">
               <u>Nuevo proveedor</u> </a>
             </label>
             <dx-select-box
