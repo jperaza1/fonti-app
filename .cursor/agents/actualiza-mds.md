@@ -57,17 +57,18 @@ Si un repo no tiene cambios, sáltalo. Si el push de alguno falla, detente y no 
 
 Solo después de que los push hayan salido bien.
 
-API, desde la raíz del backend:
+API, desde la raíz del backend. El perfil guarda la contraseña cifrada y el certificado del servidor no es de una entidad pública. Descifra `EncryptedPassword` del `.pubxml.user` con DPAPI del usuario de Windows, no la imprimas, y publícala así:
 
 ```bash
-dotnet publish cod.auth/cod.auth.csproj -c Release /p:PublishProfile=IISProfile
-dotnet publish cod.data/cod.data.csproj -c Release /p:PublishProfile=IISProfile
+dotnet publish cod.auth/cod.auth.csproj -c Release /p:PublishProfile=IISProfile /p:AllowUntrustedCertificate=true /p:Password=<la del perfil>
+dotnet publish cod.data/cod.data.csproj -c Release /p:PublishProfile=IISProfile /p:AllowUntrustedCertificate=true /p:Password=<la del perfil>
 ```
 
-Front, en WSL:
+Front, en WSL. El `npm` de Windows no alcanza el script; usa primero el Node 14 de nvm:
 
 ```bash
 cd /root/proyectos/robert/fonti/fonti-app
+export PATH="$HOME/.nvm/versions/node/v14.5.0/bin:$PATH"
 npm run deploy
 ```
 
