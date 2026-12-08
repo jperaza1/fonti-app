@@ -5,6 +5,7 @@ import { PaymentDto } from "../../payment/dtos/payment.dto";
 export class PurchaseOrderInvoiceDto {
   id: number;
   purchaseOrderId: number;
+  purchaseOrder: string;
   invoiceNumber: string;
   description: string;
   invoiceDate: Date;

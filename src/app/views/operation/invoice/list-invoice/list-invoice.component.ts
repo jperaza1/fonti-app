@@ -99,6 +99,13 @@ export class ListInvoiceComponent extends AppComponentBase implements OnInit {
     window.open(`/invoice/view/${data.id}`, '_blank');
   }
 
+  openPurchaseOrder(data: PurchaseOrderInvoiceDto) {
+    if (!data.purchaseOrderId) {
+      return;
+    }
+    window.open(`/purchase-order/update/${data.purchaseOrderId}`, '_blank');
+  }
+
   async deleteInvoice(data: PurchaseOrderInvoiceDto) {
     let confirmResult = await this.confirm('Se eliminará la factura y el gasto asociado. No se elimina si ya está pagada o parcialmente pagada.', 'Eliminar Factura');
     if (confirmResult.value) {
@@ -133,6 +140,11 @@ export class ListInvoiceComponent extends AppComponentBase implements OnInit {
         dataField: 'invoiceNumber',
         caption: 'Número de Factura',
         cellTemplate: 'invoiceNumberTemplate'
+      },
+      {
+        dataField: 'purchaseOrder',
+        caption: 'Orden de Compra',
+        cellTemplate: 'purchaseOrderTemplate'
       },
       {
         dataField: 'paymentTypeName',

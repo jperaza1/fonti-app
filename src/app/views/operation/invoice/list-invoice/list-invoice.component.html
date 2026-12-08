@@ -93,6 +93,9 @@
         <div *dxTemplate="let data of 'invoiceNumberTemplate'" >
           {{ formatInvoiceNumber(data.value) }}
         </div>
+        <div *dxTemplate="let data of 'purchaseOrderTemplate'">
+          <a *ngIf="data.data.purchaseOrderId" href="javascript:void(0)" (click)="openPurchaseOrder(data.data)">{{ data.value }}</a>
+        </div>
         <div *dxTemplate="let data of 'paymentStatusTemplate'">
           <span *ngIf="data.data.paymentStatus === 1" class="label label-warning">{{ data.data.paymentStatusName }}</span>
           <span *ngIf="data.data.paymentStatus === 2" class="label label-primary">{{ data.data.paymentStatusName }}</span>
