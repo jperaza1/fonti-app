@@ -106,6 +106,16 @@ export class ListInvoiceSaleComponent extends AppComponentBase implements OnInit
     this.DataSource = result;
   }
 
+  async storeDocument(invoice: InvoiceSaleDto) {
+    const result = await this._invoiceSaleService.storeDocument(invoice.id);
+    if (result?.success) {
+      this.success(result.title, result.messageResponse);
+      this.search();
+    } else {
+      this.error(result?.title || 'Factura', result?.messageResponse || 'No se pudo subir el archivo.');
+    }
+  }
+
   async showInvoiceFile(invoice: InvoiceSaleDto) {
     let file = await this._invoiceSaleService.getPaymentReceipt(invoice.id);
     this.openPdfInNewTab(file, `Factura ${invoice.invoiceNumber}.pdf`);

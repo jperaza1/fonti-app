@@ -128,6 +128,19 @@
   (onOptionButton)="onInvoiceOption($event)"
 >
   <div class="billing-modal">
+    <div class="form-group billing-modal__date">
+      <label class="sale-list__label" for="billing-cafeteria">Cafetería<i class="text-danger">*</i></label>
+      <dx-select-box
+        id="billing-cafeteria"
+        displayExpr="name"
+        valueExpr="id"
+        [searchEnabled]="true"
+        [dataSource]="DxDataSourceCafeteria"
+        [(value)]="cafeteriaId"
+        (onValueChanged)="onCafeteriaChanged()"
+      >
+      </dx-select-box>
+    </div>
     <ng-container *ngIf="billingMode === 'cash'">
       <p class="billing-modal__hint">Selecciona la fecha con la que se emitirá la factura de las ventas al contado.</p>
       <div class="form-group billing-modal__date">

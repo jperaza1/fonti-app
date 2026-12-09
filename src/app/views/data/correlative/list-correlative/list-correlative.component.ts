@@ -31,6 +31,11 @@ export class ListCorrelativeComponent extends AppComponentBase implements OnInit
         allowExporting: false,
       },
       {
+        dataField: 'cafeteria',
+        caption: 'Cafetería',
+        allowEditing: false,
+      },
+      {
         dataField: 'cai',
         caption: 'CAI',
         allowEditing: false,

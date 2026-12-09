@@ -84,6 +84,16 @@
           >
             <i class="fa fa-file"></i>
           </button>
+          <button
+            type="button"
+            class="btn btn-warning pull-left btn-sm"
+            (click)="storeDocument(data.data)"
+            title="Guardar documento"
+            *ngIf="data.data.usesElectronicInvoice && !data.data.documentId"
+            [appCanAccess]="['OPERATION.INVOICE_SALE.PRINT']"
+          >
+            <i class="fa fa-upload"></i>
+          </button>
         </div>
         <div *dxTemplate="let data of 'dateTemplate'">
           {{ data.value | date: DisplayFormatDate }}

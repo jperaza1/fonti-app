@@ -9,6 +9,8 @@ export class CorrelativeDto {
   emissionPoint: string;
   establishment: string;
   documentType: string;
+  cafeteriaId: number;
+  cafeteria: string;
   isActive: boolean;
 
   constructor() {
@@ -22,6 +24,8 @@ export class CorrelativeDto {
     this.emissionPoint = '';
     this.establishment = '';
     this.documentType = '';
+    this.cafeteriaId = null;
+    this.cafeteria = '';
     this.isActive = true;
   }
 }

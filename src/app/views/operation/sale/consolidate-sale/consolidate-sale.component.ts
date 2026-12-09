@@ -5,6 +5,7 @@ import { ModalWithOptionButtonsComponent } from '../../../shared/components/moda
 import { SaleService } from '../sale.service';
 import { CustomerService } from '../../../data/customer/customer.service';
 import { RouteService } from '../../../data/route/route.service';
+import { CafeteriaService } from '../../../data/cafeteria/cafeteria.service';
 import { SaleDto } from '../dtos/sale-dto';
 import { FilterSaleDto } from '../dtos/filter-sale-dto';
 import { RequestResult } from '../../../../../_models/RequestResult';
@@ -28,6 +29,8 @@ export class ConsolidateSaleComponent extends AppComponentBase {
   customerId: number = null;
   DxDataSourceRoute: any = {};
   DxDataSourceCustomer: any = {};
+  DxDataSourceCafeteria: any = {};
+  cafeteriaId: number = null;
   sales: SaleDto[] = [];
   lines: { productId: number; product: string; price: number; available: number; quantity: number }[] = [];
   selected: { [id: number]: boolean } = {};
@@ -36,7 +39,8 @@ export class ConsolidateSaleComponent extends AppComponentBase {
   constructor(
     private _saleService: SaleService,
     private _customerService: CustomerService,
-    private _routeService: RouteService
+    private _routeService: RouteService,
+    private _cafeteriaService: CafeteriaService
   ) {
     super();
   }
@@ -48,6 +52,7 @@ export class ConsolidateSaleComponent extends AppComponentBase {
     this.dateTo = filter && filter.dateTo ? new Date(filter.dateTo) : new Date();
     this.saleDate = new Date();
     this.customerId = null;
+    this.cafeteriaId = null;
     this.sales = [];
     this.lines = [];
     this.selected = {};
@@ -55,6 +60,7 @@ export class ConsolidateSaleComponent extends AppComponentBase {
     this.setButtons();
     await this.getRoutes();
     await this.getCustomers();
+    await this.getCafeterias();
     this.entityComponent.show();
     if (this.routeId) {
       await this.search();
@@ -78,6 +84,11 @@ export class ConsolidateSaleComponent extends AppComponentBase {
   async getCustomers() {
     const response = await this._customerService.getAllActive();
     this.DxDataSourceCustomer = this.getDataSourceDx(response);
+  }
+
+  async getCafeterias() {
+    const response = await this._cafeteriaService.getActives();
+    this.DxDataSourceCafeteria = this.getDataSourceDx(response);
   }
 
   async search() {
@@ -136,6 +147,11 @@ export class ConsolidateSaleComponent extends AppComponentBase {
       .filter((line) => line.quantity > 0)
       .map((line) => ({ productId: line.productId, price: line.price, quantity: Number(line.quantity) }));
 
+    if (!this.cafeteriaId) {
+      this.error('VENTAS', 'Selecciona la cafetería.');
+      return;
+    }
+
     if (!lines.length) {
       this.error('VENTAS', 'Indica cuántos botes quieres sacar.');
       return;
@@ -145,6 +161,7 @@ export class ConsolidateSaleComponent extends AppComponentBase {
     this.setButtons();
     const result = await this._saleService.consolidate({
       routeId: this.routeId,
+      cafeteriaId: this.cafeteriaId,
       customerId: this.customerId,
       saleDate: this.saleDate,
       saleIds,
@@ -157,7 +174,11 @@ export class ConsolidateSaleComponent extends AppComponentBase {
 
   validResponse(requestResult: RequestResult) {
     if (requestResult.success) {
-      this.success(requestResult.title, requestResult.messageResponse);
+      if (requestResult.messageResponse && requestResult.messageResponse !== 'SUCCESS') {
+        this.warning(requestResult.title, requestResult.messageResponse);
+      } else {
+        this.success(requestResult.title, requestResult.messageResponse);
+      }
       this.modalSave.emit();
       this.entityComponent.close();
       return;

@@ -54,6 +54,16 @@ export class ViewInvoiceSaleComponent extends AppComponentBase implements OnInit
     this._router.navigate(['/invoice-sale']);
   }
 
+  async storeDocument() {
+    const result = await this._invoiceSale.storeDocument(this.Model.id);
+    if (result?.success) {
+      this.success(result.title, result.messageResponse);
+      await this.loadInvoiceInfo();
+    } else {
+      this.error(result?.title || 'Factura', result?.messageResponse || 'No se pudo subir el archivo.');
+    }
+  }
+
   async showInvoiceFile() {
     const file = await this._invoiceSale.getPaymentReceipt(this.Model.id);
     this.openPdfInNewTab(file, `Factura ${this.Model.invoiceNumber}.pdf`);

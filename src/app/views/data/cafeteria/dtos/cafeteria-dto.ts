@@ -6,11 +6,13 @@ export class CafeteriaDto
   purchaseOrderCorelative: number;
   specialServicesCorelative: number;
   officeRequisitionCorelative: number;
+  usesElectronicInvoice: boolean;
   isActive: boolean;
   customers: CustomerCafeteriaDto[];
 
   constructor() {
     this.customers = [];
+    this.usesElectronicInvoice = false;
   }
 }
 
