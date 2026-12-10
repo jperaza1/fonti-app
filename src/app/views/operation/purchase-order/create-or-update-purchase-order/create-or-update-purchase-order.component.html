@@ -27,6 +27,7 @@
                         <label for="name">Ruta<i class="text-danger">*</i></label>
                         <dx-select-box displayExpr="name" valueExpr="id" [searchEnabled]="true"
                           [dataSource]="DxDataSourceRoute" [(value)]="Model.routeId"
+                          placeholder="Seleccione ruta..."
                           [disabled]="Model.id > 0 && Model.orderStatus !== 1 && Model.orderStatus !== 3">
                         </dx-select-box>
                         <app-validator-message [error]="errors" field="route"></app-validator-message>
@@ -209,7 +210,7 @@
                       <i class="fa fa-times"></i>
                       Cerrar
                     </button>
-                    <button class="option-button btn btn-primary" (click)="save()" [disabled]="Model.details.length === 0 || Model.vendorId === 0 || Model.date === null" *ngIf="Model.orderStatus < 2 || Model.orderStatus === 3">
+                    <button class="option-button btn btn-primary" (click)="save()" [disabled]="Model.details.length === 0 || !(Model.vendorId > 0) || !(Model.routeId > 0) || Model.date === null" *ngIf="Model.orderStatus < 2 || Model.orderStatus === 3">
                       <i class="fa fa-save"></i>
                       Guardar
                     </button>

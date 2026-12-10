@@ -202,15 +202,13 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
 
   async save() {
     console.log(this.Model);
+    if (!this.requireRoute()) {
+      return;
+    }
     let question = await this.customConfirm('¿Está seguro de guardar la orden de compra?', 'Esta acción no se puede revertir');
     if(question.value) {
       if(this.Model.details.some(x => x.quantity === 0)) {
         this.error('Error', 'La cantidad de los productos no puede ser 0');
-        return;
-      }
-
-      if(!this.Model.routeId) {
-        this.error('Error', 'La ruta es requerida');
         return;
       }
 
@@ -240,14 +238,13 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
 
   async saveClose() {
     console.log(this.Model);
+    if (!this.requireRoute()) {
+      return;
+    }
     let question = await this.customConfirm('¿Está seguro de guardar la orden de compra?', 'Esta acción no se puede revertir');
     if(question.value) {
       if(this.Model.details.some(x => x.quantity === 0)) {
         this.error('Error', 'La cantidad de los productos no puede ser 0');
-        return;
-      }
-      if(!this.Model.routeId) {
-        this.error('Error', 'La ruta es requerida');
         return;
       }
       if(this.id > 0) {
@@ -265,6 +262,15 @@ export class CreateOrUpdatePurchaseOrderComponent extends AppComponentBase imple
         }
       }
     }
+  }
+
+  requireRoute(): boolean {
+    if (this.Model.routeId > 0) {
+      return true;
+    }
+    this.errors = { route: ['La ruta es requerida'] };
+    this.error('Error', 'La ruta es requerida');
+    return false;
   }
 
   async approve() {
