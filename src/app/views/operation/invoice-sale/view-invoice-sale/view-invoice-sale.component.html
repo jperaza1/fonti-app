@@ -181,15 +181,6 @@
       </button>
       <button
         type="button"
-        class="siv__btn siv__btn--file"
-        (click)="storeDocument()"
-        *ngIf="Model.usesElectronicInvoice && !Model.documentId"
-        [appCanAccess]="['OPERATION.INVOICE_SALE.PRINT']">
-        <i class="fa fa-upload" aria-hidden="true"></i>
-        Guardar documento
-      </button>
-      <button
-        type="button"
         class="siv__btn siv__btn--primary"
         (click)="payInvoice()"
         *ngIf="Model.paymentStatus === 1"

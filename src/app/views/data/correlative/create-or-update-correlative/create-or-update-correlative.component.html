@@ -10,16 +10,6 @@
       <div class="row row-space-10">
         <section class="col-md-6 col-xs-12">
           <div class="form-group">
-            <label class="correlative-form__label" for="cafeteria-correlative">Cafetería<i class="text-danger">*</i></label>
-            <dx-select-box id="cafeteria-correlative" displayExpr="name" valueExpr="id" [searchEnabled]="true"
-              [dataSource]="DxDataSourceCafeteria" [(value)]="Model.cafeteriaId"
-              placeholder="Cafetería del correlativo">
-            </dx-select-box>
-            <app-validator-message [error]="errors" field="cafeteriaId"></app-validator-message>
-          </div>
-        </section>
-        <section class="col-md-6 col-xs-12">
-          <div class="form-group">
             <label class="correlative-form__label" for="cai-correlative">CAI<i class="text-danger">*</i></label>
             <dx-text-box #cai id="cai-correlative" [(value)]="Model.cai"
               placeholder="Código según SAR">

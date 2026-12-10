@@ -32,10 +32,6 @@ export class InvoiceSaleService {
     return this.http.get(`${this._config.config.data}InvoiceSale/GetInvoiceFile?invoiceId=${invoiceId}`, { responseType: 'text' }).toPromise();
   }
 
-  storeDocument(invoiceId: number): Promise<RequestResult> {
-    return this.http.post<RequestResult>(`${this._config.config.data}InvoiceSale/StoreDocument?id=${invoiceId}`, null).toPromise();
-  }
-
   markPaid(invoiceId: number): Promise<RequestResult> {
     return this.http.put<RequestResult>(`${this._config.config.data}InvoiceSale/MarkAsPaid?id=${invoiceId}`, null).toPromise();
   }

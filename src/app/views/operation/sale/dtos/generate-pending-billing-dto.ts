@@ -7,7 +7,6 @@ export class GeneratePendingBillingCustomerDto {
 
 export class GeneratePendingBillingDto {
   saleType: number;
-  cafeteriaId: number;
   invoiceDate: Date;
   saleIds: number[];
   customers: GeneratePendingBillingCustomerDto[];

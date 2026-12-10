@@ -3,7 +3,6 @@ import { AppComponentBase } from '../../../../AppComponentBase';
 import { CorrelativeDto } from '../dtos/correlative-dto';
 import { OptionButton } from '../../../shared/models/option-button';
 import { CorrelativeService } from '../correlative.service';
-import { CafeteriaService } from '../../cafeteria/cafeteria.service';
 import { RequestResult } from '../../../../../_models/RequestResult';
 import { ModalWithOptionButtonsComponent } from '../../../shared/components/modal-with-option-buttons/modal-with-option-buttons.component';
 
@@ -23,15 +22,11 @@ export class CreateOrUpdateCorrelativeComponent
 
   /** Mínimo permitido para «hasta» según «desde». */
   minEndNumber = 0;
-  DxDataSourceCafeteria: any = {};
 
   @ViewChild('entityComponent') entityComponent: ModalWithOptionButtonsComponent;
   @Output() modalSave = new EventEmitter<any>();
 
-  constructor(
-    private _correlativeService: CorrelativeService,
-    private _cafeteriaService: CafeteriaService
-  ) {
+  constructor(private _correlativeService: CorrelativeService) {
     super();
   }
 
@@ -102,16 +97,10 @@ export class CreateOrUpdateCorrelativeComponent
     }
   }
 
-  async loadCafeterias() {
-    const response = await this._cafeteriaService.getActives();
-    this.DxDataSourceCafeteria = this.getDataSourceDx(response);
-  }
-
   async showUpdate(data: CorrelativeDto) {
     this.title = 'Editar correlativo';
     this.clearFormState();
     this.setButtonOptions(true);
-    await this.loadCafeterias();
     const raw = await this._correlativeService.getById(data.id);
     this.Model = this.normalizeModelFromApi(raw);
     this.entityComponent.show();
@@ -121,7 +110,6 @@ export class CreateOrUpdateCorrelativeComponent
     this.title = 'Nuevo correlativo';
     this.clearFormState();
     this.setButtonOptions();
-    await this.loadCafeterias();
     this.Model = new CorrelativeDto();
     this.syncMinEndNumber();
     this.entityComponent.show();
@@ -150,10 +138,6 @@ export class CreateOrUpdateCorrelativeComponent
   }
 
   private validateClient(): boolean {
-    if (!this.Model.cafeteriaId) {
-      this.error('Validación', 'Seleccione la cafetería.');
-      return false;
-    }
     if (this.isEmptyOrNullString((this.Model.cai || '').trim())) {
       this.error('Validación', 'Ingrese el CAI.');
       return false;

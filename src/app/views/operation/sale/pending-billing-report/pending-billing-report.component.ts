@@ -10,7 +10,6 @@ import { OptionButton } from '../../../shared/models/option-button';
 import { ModalWithOptionButtonsComponent } from '../../../shared/components/modal-with-option-buttons/modal-with-option-buttons.component';
 import { GeneratePendingBillingCustomerDto, GeneratePendingBillingDto } from '../dtos/generate-pending-billing-dto';
 import { InvoiceSaleService } from '../../invoice-sale/invoice-sale.service';
-import { CafeteriaService } from '../../../data/cafeteria/cafeteria.service';
 
 type BillingKind = 'none' | 'cash' | 'credit' | 'mixed';
 
@@ -40,8 +39,6 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
   selectionKind: BillingKind = 'none';
 
   DxDataSourceSaleType: any = {};
-  DxDataSourceCafeteria: any = {};
-  cafeteriaId: number = null;
   saleTypes: DefinitionValuesDto[] = [];
   cashSaleTypeValue = 1;
   creditSaleTypeValue = 2;
@@ -60,8 +57,7 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
   constructor(
     private _saleService: SaleService, 
     private _enumDefinitionsService: EnumDefinitionsService,
-    private _invoiceSaleService: InvoiceSaleService,
-    private _cafeteriaService: CafeteriaService
+    private _invoiceSaleService: InvoiceSaleService
   ) {
     super();
   }
@@ -103,12 +99,6 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
 
   async initializeView() {
     await this.getSaleTypes();
-    await this.getCafeterias();
-  }
-
-  async getCafeterias() {
-    const response = await this._cafeteriaService.getActives();
-    this.DxDataSourceCafeteria = this.getDataSourceDx(response);
   }
 
   async getSaleTypes() {
@@ -149,10 +139,6 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
     this.setInvoiceButtons();
     this.invoiceModal.size = this.billingMode === 'credit' ? 'xl' : 'lg';
     this.invoiceModal.show();
-  }
-
-  onCafeteriaChanged() {
-    this.refreshGenerateState();
   }
 
   onCashDateChanged(event: any) {
@@ -196,7 +182,6 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
     }
 
     const payload = new GeneratePendingBillingDto();
-    payload.cafeteriaId = this.cafeteriaId;
     payload.saleIds = this.selectedSales.map(sale => sale.id);
 
     if (this.billingMode === 'cash') {
@@ -221,11 +206,7 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
     try {
       const result = await this._invoiceSaleService.generatePendingBilling(payload);
       if (result?.success) {
-        if (result.messageResponse && result.messageResponse !== 'SUCCESS') {
-          this.warning(result.title || 'Factura', result.messageResponse);
-        } else {
-          this.success(result.title || 'Factura', result.messageResponse || 'La factura se generó correctamente.');
-        }
+        this.success(result.title || 'Factura', result.messageResponse || 'La factura se generó correctamente.');
         this.closeInvoiceModal();
         await this.getAll();
       } else {
@@ -237,10 +218,6 @@ export class PendingBillingReportComponent extends AppComponentBase implements O
   }
 
   private get canGenerate(): boolean {
-    if (!this.cafeteriaId) {
-      return false;
-    }
-
     if (this.billingMode === 'cash') {
       return this.hasDate(this.cashInvoiceDate);
     }

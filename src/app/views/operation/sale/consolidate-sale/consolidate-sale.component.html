@@ -38,19 +38,6 @@
     </section>
     <section class="col-md-6 col-xs-12">
       <div class="form-group">
-        <label>Cafetería<i class="text-danger">*</i></label>
-        <dx-select-box
-          displayExpr="name"
-          valueExpr="id"
-          [searchEnabled]="true"
-          [dataSource]="DxDataSourceCafeteria"
-          [(value)]="cafeteriaId">
-        </dx-select-box>
-        <app-validator-message [error]="errors" field="cafeteriaId"></app-validator-message>
-      </div>
-    </section>
-    <section class="col-md-6 col-xs-12">
-      <div class="form-group">
         <label>Cliente de la factura<i class="text-danger">*</i></label>
         <dx-select-box
           displayExpr="name"

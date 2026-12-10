@@ -4,8 +4,6 @@ export class InvoiceSaleDto {
   customer: string;
   correlativeId: number;
   invoiceNumber: string;
-  documentId: number;
-  usesElectronicInvoice: boolean;
   invoiceDate: Date;
   taxableAmount: number;
   taxableAmount18: number;

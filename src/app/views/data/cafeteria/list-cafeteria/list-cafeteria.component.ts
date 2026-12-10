@@ -42,12 +42,6 @@ export class ListCafeteriaComponent extends AppComponentBase implements OnInit {
         allowEditing: false
       },
       {
-        dataField: "usesElectronicInvoice",
-        caption: "Factura electrónica",
-        allowEditing: false,
-        calculateCellValue: (row) => row.usesElectronicInvoice ? "Sí" : "No"
-      },
-      {
         dataField: "isActive",
         caption: "Status",
         allowEditing: false,
