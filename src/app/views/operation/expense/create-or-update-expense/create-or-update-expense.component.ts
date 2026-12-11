@@ -330,9 +330,9 @@ export class CreateOrUpdateExpenseComponent extends AppComponentBase implements 
   }
 
   async showUpdate(data: ExpenseDto) {
-    this.title = 'Editar gasto';
     this.setButtonOptions();
     this.Model = await this._expenseService.getById(data.id);
+    this.title = this.Model.reference ? `Gasto ${this.Model.reference}` : 'Editar gasto';
     this.normalizeExpenseInvoiceFromApi();
     await this.initializeView();
     this.refreshDocumentPreview();

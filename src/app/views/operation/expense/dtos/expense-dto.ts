@@ -2,6 +2,7 @@ import { ExpenseInvoiceDto } from './expense-invoice.dto';
 
 export class ExpenseDto {
   id: number;
+  reference: string;
   categoryId: number;
   categoryName: string;
   subCategoryId: number;

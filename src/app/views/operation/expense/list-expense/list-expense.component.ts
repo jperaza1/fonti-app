@@ -86,6 +86,10 @@ export class ListExpenseComponent extends AppComponentBase implements OnInit {
         allowExporting: false,
       },
       {
+        dataField: 'reference',
+        caption: 'Referencia',
+      },
+      {
         dataField: 'route',
         caption: 'Ruta',
       },
